@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,serif;background:linear-gradient(135deg,#fff,#fff0f5,#fff);color:#765568;min-height:100vh;overflow-x:hidden}
+.page{display:none;min-height:100vh;padding:35px 18px;text-align:center;align-items:center;justify-content:center;flex-direction:column;animation:appear .8s ease}
+.page.active{display:flex}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+h1{font-size:clamp(28px,6vw,43px);margin-bottom:20px;color:#c56d96;text-shadow:0 0 18px #f8c6dc}
+p{line-height:1.8;font-size:17px}
+button{border:0;cursor:pointer;font-size:17px;border-radius:30px;padding:14px 35px;transition:.3s;box-shadow:0 8px 22px #dca9c544}
+button:active{transform:scale(.94)}
+.yes{background:linear-gradient(135deg,#65cf91,#2caa70);color:white}
+.no{background:linear-gradient(135deg,#ff8585,#e74c65);color:white}
+#buttons{display:flex;gap:20px;margin-top:35px;align-items:center;justify-content:center}
+.gifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;width:100%;max-width:650px;margin-top:40px}
+.gift{cursor:pointer;padding:18px 5px;border-radius:22px;background:#ffffffb8;border:1px solid #f6d5e5;box-shadow:0 12px 30px #d9a7bf30;transition:.4s}
+.gift:hover{transform:translateY(-10px) scale(1.04);box-shadow:0 18px 35px #e9a5c566}
+.gift3d{font-size:clamp(48px,12vw,75px);display:block;filter:drop-shadow(0 12px 8px #b87b9955);animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+.gift:nth-child(2) .gift3d{animation-delay:.5s}.gift:nth-child(3) .gift3d{animation-delay:1s}
+.gift strong{display:block;margin-top:12px;color:#bd7197}
+.panel{background:#ffffffcf;border:1px solid #f4d4e3;border-radius:28px;padding:35px 23px;max-width:520px;width:100%;box-shadow:0 15px 50px #d69ab533;backdrop-filter:blur(12px)}
+.flower{font-size:clamp(90px,20vw,145px);margin:15px;filter:drop-shadow(0 12px 15px #e6a6c4);animation:float 3s infinite}
+.letter{font-family:Georgia,serif;font-size:20px;line-height:2;color:#a65f84;margin:20px 0}
+.back{margin-top:25px;background:#f5dce8;color:#a45179}
+input{width:100%;padding:14px;border:1px solid #e8b7ce;border-radius:12px;margin:10px 0;outline:none;font-size:16px;background:white}
+#signature{background:white;border:2px dashed #d99bb9;border-radius:15px;width:100%;height:160px;touch-action:none;display:block;margin:15px auto}
+canvas{cursor:crosshair}
+.sparkle{position:fixed;pointer-events:none;color:#e8a3c3;animation:rise 5s linear infinite;z-index:-1}
+@keyframes rise{from{transform:translateY(105vh) rotate(0);opacity:0}20%{opacity:.8}to{transform:translateY(-10vh) rotate(300deg);opacity:0}}
+.final-heart{font-size:85px;animation:beat 1.2s infinite}
+@keyframes beat{50%{transform:scale(1.2)}}
+@media(max-width:450px){.gifts{gap:8px}.gift{padding:13px 3px}.gift strong{font-size:14px}}
+</style>
+</head>
+<body>
+<div id="page1" class="page active">
+<h1>Would you like to play with me? ❤️</h1><p>I have a little surprise for you...</p>
+<div id="buttons"><button class="yes" id="yesBtn" onclick="goTo('page2')">YES ❤️</button><button class="no" id="noBtn" onclick="removeNo()">NO</button></div>
+</div>
+<div id="page2" class="page">
+<h1>Three little gifts for you 🎀</h1><p>Choose one and discover your surprise.</p>
+<div class="gifts">
+<div class="gift" onclick="goTo('pageLetter')"><span class="gift3d">🎁</span><strong>Gift 1</strong></div>
+<div class="gift" onclick="goTo('pageFlowers')"><span class="gift3d">🎀</span><strong>Gift 2</strong></div>
+<div class="gift" onclick="goTo('pageWedding')"><span class="gift3d">💝</span><strong>Gift 3</strong></div>
+</div>
+</div>
+<div id="pageLetter" class="page"><div class="panel">
+<h1>A Little Thank You 💌</h1>
+<div class="letter">Thank you for being such a beautiful part of this world.<br>Your presence makes everything brighter.<br>I appreciate every little thing about you.<br>You deserve all the happiness in the universe. ❤️</div>
+<button class="back" onclick="goTo('page2')">Back to gifts</button>
+</div></div>
+<div id="pageFlowers" class="page"><div class="panel">
+<h1>For You 🌸</h1><div class="flower">💐</div>
+<p style="font-size:25px;color:#d16e9c">Beautiful, just like you.</p><p>Every flower reminds me of your beauty. 🤍</p>
+<button class="back" onclick="goTo('page2')">Back to gifts</button>
+</div></div>
+<div id="pageWedding" class="page"><div class="panel">
+<h1>Our Wedding Certificate 💍</h1><p>A little promise, a beautiful memory.</p>
+<input id="name1" placeholder="Your name"><input id="name2" placeholder="Partner's name">
+<p style="margin-top:15px">✍️ Sign below:</p><canvas id="signature"></canvas>
+<button class="back" onclick="clearSignature()">Clear Signature</button><br>
+<button class="yes" onclick="finishWedding()">I Agree ❤️</button>
+</div></div>
+<div id="pageFinal" class="page"><div class="panel">
+<div class="final-heart">💍</div><h1>Congratulations!</h1>
+<h2 style="color:#d77da5;margin:15px">You're Married! ❤️</h2>
+<p>May your story always be filled with love, joy and beautiful memories.</p>
+<div style="font-size:45px;margin-top:25px">🌸 💗 🌸</div>
+<button class="back" onclick="goTo('page2')">See the gifts again</button>
+</div></div>
+<script>
+function goTo(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='pageWedding')setTimeout(resizeCanvas,50);window.scrollTo({top:0,behavior:'smooth'})}
+let yesScale=1;
+function removeNo(){document.getElementById('noBtn').remove();const yes=document.getElementById('yesBtn');yesScale=1;const interval=setInterval(()=>{yesScale+=.2;yes.style.transform=`scale(${yesScale})`;if(yesScale>=2.4)clearInterval(interval)},300)}
+const canvas=document.getElementById('signature'),ctx=canvas.getContext('2d');let drawing=false,signed=false;
+function resizeCanvas(){const rect=canvas.getBoundingClientRect();const data=signed?canvas.toDataURL():null;canvas.width=rect.width*devicePixelRatio;canvas.height=rect.height*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);ctx.strokeStyle='#b75c8c';ctx.lineWidth=2.5;ctx.lineCap='round';ctx.lineJoin='round';if(data){const img=new Image();img.onload=()=>ctx.drawImage(img,0,0,rect.width,rect.height);img.src=data}}
+function position(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+canvas.addEventListener('pointerdown',e=>{drawing=true;signed=true;canvas.setPointerCapture(e.pointerId);const p=position(e);ctx.beginPath();ctx.moveTo(p.x,p.y)});
+canvas.addEventListener('pointermove',e=>{if(!drawing)return;const p=position(e);ctx.lineTo(p.x,p.y);ctx.stroke()});
+function stopDrawing(){drawing=false}
+canvas.addEventListener('pointerup',stopDrawing);canvas.addEventListener('pointercancel',stopDrawing);canvas.addEventListener('pointerleave',stopDrawing);
+function clearSignature(){ctx.clearRect(0,0,canvas.width,canvas.height);signed=false}
+function finishWedding(){const first=document.getElementById('name1').value.trim(),second=document.getElementById('name2').value.trim();if(!first||!second){alert('Please enter both names ❤️');return}if(!signed){alert('Please add your signature first ✍️');return}goTo('pageFinal')}
+for(let i=0;i<15;i++){const heart=document.createElement('div');heart.className='sparkle';heart.textContent=['♡','✧','♥'][i%3];heart.style.left=Math.random()*100+'%';heart.style.animationDelay=Math.random()*5+'s';heart.style.animationDuration=(4+Math.random()*5)+'s';heart.style.fontSize=(12+Math.random()*18)+'px';document.body.appendChild(heart)}
+window.addEventListener('resize',()=>{if(document.getElementById('pageWedding').classList.contains('active'))resizeCanvas()});
+</script>
+</body>
+</html>
