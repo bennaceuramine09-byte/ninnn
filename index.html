@@ -1,95 +1,206 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Surprise ❤️</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090d20">
+<title>NEON RUSH — سباق النيون</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Georgia,serif;background:linear-gradient(135deg,#fff,#fff0f5,#fff);color:#765568;min-height:100vh;overflow-x:hidden}
-.page{display:none;min-height:100vh;padding:35px 18px;text-align:center;align-items:center;justify-content:center;flex-direction:column;animation:appear .8s ease}
-.page.active{display:flex}
-@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-h1{font-size:clamp(28px,6vw,43px);margin-bottom:20px;color:#c56d96;text-shadow:0 0 18px #f8c6dc}
-p{line-height:1.8;font-size:17px}
-button{border:0;cursor:pointer;font-size:17px;border-radius:30px;padding:14px 35px;transition:.3s;box-shadow:0 8px 22px #dca9c544}
-button:active{transform:scale(.94)}
-.yes{background:linear-gradient(135deg,#65cf91,#2caa70);color:white}
-.no{background:linear-gradient(135deg,#ff8585,#e74c65);color:white}
-#buttons{display:flex;gap:20px;margin-top:35px;align-items:center;justify-content:center}
-.gifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;width:100%;max-width:650px;margin-top:40px}
-.gift{cursor:pointer;padding:18px 5px;border-radius:22px;background:#ffffffb8;border:1px solid #f6d5e5;box-shadow:0 12px 30px #d9a7bf30;transition:.4s}
-.gift:hover{transform:translateY(-10px) scale(1.04);box-shadow:0 18px 35px #e9a5c566}
-.gift3d{font-size:clamp(48px,12vw,75px);display:block;filter:drop-shadow(0 12px 8px #b87b9955);animation:float 3s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
-.gift:nth-child(2) .gift3d{animation-delay:.5s}.gift:nth-child(3) .gift3d{animation-delay:1s}
-.gift strong{display:block;margin-top:12px;color:#bd7197}
-.panel{background:#ffffffcf;border:1px solid #f4d4e3;border-radius:28px;padding:35px 23px;max-width:520px;width:100%;box-shadow:0 15px 50px #d69ab533;backdrop-filter:blur(12px)}
-.flower{font-size:clamp(90px,20vw,145px);margin:15px;filter:drop-shadow(0 12px 15px #e6a6c4);animation:float 3s infinite}
-.letter{font-family:Georgia,serif;font-size:20px;line-height:2;color:#a65f84;margin:20px 0}
-.back{margin-top:25px;background:#f5dce8;color:#a45179}
-input{width:100%;padding:14px;border:1px solid #e8b7ce;border-radius:12px;margin:10px 0;outline:none;font-size:16px;background:white}
-#signature{background:white;border:2px dashed #d99bb9;border-radius:15px;width:100%;height:160px;touch-action:none;display:block;margin:15px auto}
-canvas{cursor:crosshair}
-.sparkle{position:fixed;pointer-events:none;color:#e8a3c3;animation:rise 5s linear infinite;z-index:-1}
-@keyframes rise{from{transform:translateY(105vh) rotate(0);opacity:0}20%{opacity:.8}to{transform:translateY(-10vh) rotate(300deg);opacity:0}}
-.final-heart{font-size:85px;animation:beat 1.2s infinite}
-@keyframes beat{50%{transform:scale(1.2)}}
-@media(max-width:450px){.gifts{gap:8px}.gift{padding:13px 3px}.gift strong{font-size:14px}}
+:root{--cyan:#55f6ff;--pink:#ff4fd8;--gold:#ffd36a}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d20;color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;touch-action:none}
+#game{position:fixed;inset:0}canvas{display:block}
+.overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:linear-gradient(135deg,rgba(5,9,25,.88),rgba(12,8,35,.72));backdrop-filter:blur(8px);z-index:5}
+.panel{width:min(520px,100%);padding:25px;border:1px solid #55f6ff55;border-radius:25px;background:linear-gradient(145deg,#111a36ed,#170f30ed);box-shadow:0 0 45px #24d9ff22, inset 0 0 25px #ff4fd811;text-align:center}
+.logo{font-size:clamp(34px,9vw,58px);font-weight:1000;letter-spacing:2px;line-height:1;background:linear-gradient(90deg,var(--cyan),#fff,var(--pink));color:transparent;background-clip:text;text-shadow:0 0 28px #55f6ff44}
+.sub{color:#a9c5df;margin:12px 0 22px}.btn{border:0;border-radius:14px;padding:13px 18px;font-weight:800;font-size:16px;color:#071323;background:linear-gradient(100deg,var(--cyan),#8fffe1);box-shadow:0 6px 22px #55f6ff33;cursor:pointer}.btn.secondary{color:#fff;background:#ffffff12;border:1px solid #ffffff30;box-shadow:none}.btn:active{transform:scale(.97)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+input{width:100%;margin:8px 0;padding:13px 14px;border-radius:12px;border:1px solid #6eeaff55;background:#070d20;color:#fff;font-size:16px;text-align:center;outline:none}
+.small{font-size:12px;color:#9eb2cb;line-height:1.7}.hidden{display:none!important}
+#hud{position:fixed;z-index:2;inset:12px 12px auto;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;direction:ltr}
+.hudbox{padding:9px 13px;border:1px solid #65edff66;border-radius:14px;background:#08152bc9;box-shadow:0 0 18px #39eaff22;min-width:88px;text-align:center}
+.hudbox b{display:block;color:var(--cyan);font-size:22px}.hudbox span{font-size:10px;color:#a9c8db;letter-spacing:1px}
+#toast{position:fixed;z-index:8;left:50%;top:18%;transform:translateX(-50%);background:#101d37eF;border:1px solid #55f6ff88;border-radius:12px;padding:10px 16px;display:none;text-align:center}
+#controls{position:fixed;z-index:3;bottom:20px;left:0;right:0;display:flex;justify-content:space-between;padding:0 22px;pointer-events:none;direction:ltr}
+.pad{display:flex;gap:12px;pointer-events:auto}.ctrl{width:66px;height:66px;border-radius:20px;border:1px solid #8af8ff99;background:#0a1a31bb;color:#fff;font-size:28px;box-shadow:0 0 22px #55f6ff33;touch-action:none}
+#nitro{width:78px;border-color:#ff64dc99;color:#ffb5ee;font-size:13px;font-weight:900}
+#mobileHint{position:fixed;z-index:2;bottom:98px;left:0;right:0;text-align:center;color:#d7e8ff88;font-size:11px;pointer-events:none}
+#roomInfo{font-size:12px;color:#8ffaff;margin-top:8px}
 </style>
 </head>
 <body>
-<div id="page1" class="page active">
-<h1>Would you like to play with me? ❤️</h1><p>I have a little surprise for you...</p>
-<div id="buttons"><button class="yes" id="yesBtn" onclick="goTo('page2')">YES ❤️</button><button class="no" id="noBtn" onclick="removeNo()">NO</button></div>
+<div id="game"></div>
+<div id="hud" class="hidden">
+ <div class="hudbox"><b id="speed">0</b><span>KM/H</span></div>
+ <div class="hudbox"><b id="distance">0</b><span>METERS</span></div>
+ <div class="hudbox"><b id="position">1/1</b><span>RACERS</span></div>
 </div>
-<div id="page2" class="page">
-<h1>Three little gifts for you 🎀</h1><p>Choose one and discover your surprise.</p>
-<div class="gifts">
-<div class="gift" onclick="goTo('pageLetter')"><span class="gift3d">🎁</span><strong>Gift 1</strong></div>
-<div class="gift" onclick="goTo('pageFlowers')"><span class="gift3d">🎀</span><strong>Gift 2</strong></div>
-<div class="gift" onclick="goTo('pageWedding')"><span class="gift3d">💝</span><strong>Gift 3</strong></div>
+<div id="controls" class="hidden">
+ <div class="pad"><button class="ctrl" id="left">◀</button><button class="ctrl" id="right">▶</button></div>
+ <button class="ctrl" id="nitro">NITRO</button>
 </div>
-</div>
-<div id="pageLetter" class="page"><div class="panel">
-<h1>A Little Thank You 💌</h1>
-<div class="letter">Thank you for being such a beautiful part of this world.<br>Your presence makes everything brighter.<br>I appreciate every little thing about you.<br>You deserve all the happiness in the universe. ❤️</div>
-<button class="back" onclick="goTo('page2')">Back to gifts</button>
-</div></div>
-<div id="pageFlowers" class="page"><div class="panel">
-<h1>For You 🌸</h1><div class="flower">💐</div>
-<p style="font-size:25px;color:#d16e9c">Beautiful, just like you.</p><p>Every flower reminds me of your beauty. 🤍</p>
-<button class="back" onclick="goTo('page2')">Back to gifts</button>
-</div></div>
-<div id="pageWedding" class="page"><div class="panel">
-<h1>Our Wedding Certificate 💍</h1><p>A little promise, a beautiful memory.</p>
-<input id="name1" placeholder="Your name"><input id="name2" placeholder="Partner's name">
-<p style="margin-top:15px">✍️ Sign below:</p><canvas id="signature"></canvas>
-<button class="back" onclick="clearSignature()">Clear Signature</button><br>
-<button class="yes" onclick="finishWedding()">I Agree ❤️</button>
-</div></div>
-<div id="pageFinal" class="page"><div class="panel">
-<div class="final-heart">💍</div><h1>Congratulations!</h1>
-<h2 style="color:#d77da5;margin:15px">You're Married! ❤️</h2>
-<p>May your story always be filled with love, joy and beautiful memories.</p>
-<div style="font-size:45px;margin-top:25px">🌸 💗 🌸</div>
-<button class="back" onclick="goTo('page2')">See the gifts again</button>
-</div></div>
+<div id="mobileHint" class="hidden">المس ◀ ▶ للتحرك — اضغط NITRO للاندفاع</div>
+<div id="toast"></div>
+<section id="menu" class="overlay">
+ <div class="panel">
+  <div class="logo">NEON RUSH</div>
+  <div class="sub">سباق النيون • انطلق نحو القمة</div>
+  <p class="small">طريق ليلي مضيء، سيارات مستقبلية، وموسيقى إلكترونية حماسية.</p>
+  <div class="row"><button class="btn" id="start">ابدأ السباق</button><button class="btn secondary" id="sound">🔊 الصوت: تشغيل</button></div>
+  <div style="height:16px"></div>
+  <div style="border-top:1px solid #ffffff20;padding-top:15px">
+   <b>العب مع صديقك Online</b>
+   <input id="room" maxlength="12" placeholder="اكتب اسم الغرفة (مثلاً RACE7)">
+   <div class="row"><button class="btn secondary" id="createRoom">إنشاء / دخول غرفة</button></div>
+   <div id="roomInfo">اللعب الفردي يعمل الآن. فعّل Firebase حسب دليل الإعداد لتفعيل اللعب الجماعي.</div>
+  </div>
+  <p class="small">التحكم: الأسهم أو A / D على الكمبيوتر، وأزرار اللمس على الهاتف.</p>
+ </div>
+</section>
+<section id="end" class="overlay hidden">
+ <div class="panel"><div class="logo" style="font-size:38px">FINISH!</div><h2>انتهى السباق</h2><p id="result">مسافة رائعة!</p><button class="btn" id="again">سباق جديد</button><button class="btn secondary" id="home">القائمة الرئيسية</button></div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
+<!-- Firebase Realtime Database + Anonymous Authentication -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script>
-function goTo(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='pageWedding')setTimeout(resizeCanvas,50);window.scrollTo({top:0,behavior:'smooth'})}
-let yesScale=1;
-function removeNo(){document.getElementById('noBtn').remove();const yes=document.getElementById('yesBtn');yesScale=1;const interval=setInterval(()=>{yesScale+=.2;yes.style.transform=`scale(${yesScale})`;if(yesScale>=2.4)clearInterval(interval)},300)}
-const canvas=document.getElementById('signature'),ctx=canvas.getContext('2d');let drawing=false,signed=false;
-function resizeCanvas(){const rect=canvas.getBoundingClientRect();const data=signed?canvas.toDataURL():null;canvas.width=rect.width*devicePixelRatio;canvas.height=rect.height*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);ctx.strokeStyle='#b75c8c';ctx.lineWidth=2.5;ctx.lineCap='round';ctx.lineJoin='round';if(data){const img=new Image();img.onload=()=>ctx.drawImage(img,0,0,rect.width,rect.height);img.src=data}}
-function position(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
-canvas.addEventListener('pointerdown',e=>{drawing=true;signed=true;canvas.setPointerCapture(e.pointerId);const p=position(e);ctx.beginPath();ctx.moveTo(p.x,p.y)});
-canvas.addEventListener('pointermove',e=>{if(!drawing)return;const p=position(e);ctx.lineTo(p.x,p.y);ctx.stroke()});
-function stopDrawing(){drawing=false}
-canvas.addEventListener('pointerup',stopDrawing);canvas.addEventListener('pointercancel',stopDrawing);canvas.addEventListener('pointerleave',stopDrawing);
-function clearSignature(){ctx.clearRect(0,0,canvas.width,canvas.height);signed=false}
-function finishWedding(){const first=document.getElementById('name1').value.trim(),second=document.getElementById('name2').value.trim();if(!first||!second){alert('Please enter both names ❤️');return}if(!signed){alert('Please add your signature first ✍️');return}goTo('pageFinal')}
-for(let i=0;i<15;i++){const heart=document.createElement('div');heart.className='sparkle';heart.textContent=['♡','✧','♥'][i%3];heart.style.left=Math.random()*100+'%';heart.style.animationDelay=Math.random()*5+'s';heart.style.animationDuration=(4+Math.random()*5)+'s';heart.style.fontSize=(12+Math.random()*18)+'px';document.body.appendChild(heart)}
-window.addEventListener('resize',()=>{if(document.getElementById('pageWedding').classList.contains('active'))resizeCanvas()});
+(() => {
+const $=id=>document.getElementById(id);
+const game=$('game');
+let scene,camera,renderer,car,roadGroup,clock,playing=false,muted=false;
+let speed=0,dist=0,lane=0,steer=0,nitro=0,roadLines=[],obstacles=[],players={},lastSend=0;
+let audioCtx=null, musicTimer=null, musicStep=0;
+const firebaseConfig = {
+  apiKey: "AIzaSyAwcYKiBNGMYKsRI4dOk5zEGa_BRkjihvc",
+  authDomain: "mino-a79e3.firebaseapp.com",
+  databaseURL: "https://mino-a79e3-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "mino-a79e3",
+  storageBucket: "mino-a79e3.firebasestorage.app",
+  messagingSenderId: "764288118462",
+  appId: "1:764288118462:web:e4345f2ba7f137e0b338ef",
+  measurementId: "G-QVGSP1Q0Y0"
+};
+let db=null, auth=null, myUid=null, roomCode='', roomPlayersRef=null, roomListener=null;
+let onlinePlayers={}, remoteCars={}, lastNetworkSend=0, networkReady=false;
+try { if (window.firebase) { firebase.initializeApp(firebaseConfig); auth=firebase.auth(); db=firebase.database(); } } catch(e) { console.error('Firebase init:',e); }
+function setRoomMessage(message){$('roomInfo').textContent=message}
+async function joinRoom(){
+ const room=$('room').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,12);
+ if(!room){toast('اكتب اسم الغرفة أولاً');return}
+ if(!auth||!db){toast('تعذر تحميل Firebase. تحقق من الإنترنت ثم أعد تحميل الصفحة.');return}
+ if(roomListener&&roomPlayersRef)roomPlayersRef.off('value',roomListener);
+ try{
+  const credential=auth.currentUser?{user:auth.currentUser}:await auth.signInAnonymously();
+  myUid=credential.user.uid; roomCode=room; roomPlayersRef=db.ref('rooms/'+roomCode+'/players');
+  const myRef=roomPlayersRef.child(myUid);
+  await myRef.set({name:'Racer-'+myUid.slice(0,4),x:0,z:3,speed:0,distance:0,updatedAt:firebase.database.ServerValue.TIMESTAMP});
+  myRef.onDisconnect().remove();
+  roomListener=snapshot=>{
+   onlinePlayers=snapshot.val()||{};
+   Object.keys(remoteCars).forEach(uid=>{if(!onlinePlayers[uid]||uid===myUid){scene.remove(remoteCars[uid]);delete remoteCars[uid]}});
+   Object.entries(onlinePlayers).forEach(([uid,data])=>{
+    if(uid===myUid)return;
+    if(!remoteCars[uid]){remoteCars[uid]=makeCar(0xff4fd8);scene.add(remoteCars[uid])}
+    const c=remoteCars[uid];c.position.x=Number(data.x)||0;c.position.z=-7-(Object.keys(onlinePlayers).indexOf(uid)%5)*2;
+   });
+   const count=Object.keys(onlinePlayers).length;
+   $('position').textContent='1/'+count;
+   setRoomMessage('متصل بالغرفة '+roomCode+' • اللاعبون الآن: '+count);
+  };
+  roomPlayersRef.on('value',roomListener);
+  networkReady=true;toast('تم الاتصال بالغرفة '+roomCode);
+ }catch(e){console.error(e);networkReady=false;toast('فشل الاتصال: '+(e.code||e.message));setRoomMessage('تحقق من تفعيل Anonymous Authentication وقواعد قاعدة البيانات.')}
+}
+function sendNetworkState(){
+ if(!networkReady||!roomPlayersRef||!myUid||!playing)return;
+ const now=performance.now();if(now-lastNetworkSend<120)return;lastNetworkSend=now;
+ roomPlayersRef.child(myUid).update({x:Number(car.position.x.toFixed(2)),z:3,speed:Math.round(speed*4.2),distance:Math.floor(dist),updatedAt:firebase.database.ServerValue.TIMESTAMP}).catch(e=>console.warn('sync:',e));
+}
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2500)}
+function init3D(){
+ scene=new THREE.Scene();scene.background=new THREE.Color(0x080d20);scene.fog=new THREE.Fog(0x080d20,28,145);
+ camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,250);camera.position.set(0,5.2,10.5);camera.lookAt(0,1,-7);
+ renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=false;game.appendChild(renderer.domElement);
+ scene.add(new THREE.HemisphereLight(0x9adfff,0x17102d,2));
+ const key=new THREE.DirectionalLight(0xffffff,1.4);key.position.set(-5,10,7);scene.add(key);
+ const roadMat=new THREE.MeshStandardMaterial({color:0x171d31,roughness:.9});
+ const road=new THREE.Mesh(new THREE.PlaneGeometry(12,220),roadMat);road.rotation.x=-Math.PI/2;road.position.z=-75;scene.add(road);
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(240,260),new THREE.MeshStandardMaterial({color:0x080f22}));ground.rotation.x=-Math.PI/2;ground.position.set(0,-.08,-75);scene.add(ground);
+ const edgeMat=new THREE.MeshBasicMaterial({color:0x35eaff});
+ for(const x of [-6,6]){let e=new THREE.Mesh(new THREE.BoxGeometry(.12,.08,220),edgeMat);e.position.set(x,.06,-75);scene.add(e)}
+ const dashMat=new THREE.MeshBasicMaterial({color:0x9aaac8});
+ for(let z=10;z>-190;z-=9)for(let x of [-2,2]){let d=new THREE.Mesh(new THREE.BoxGeometry(.07,.025,4),dashMat);d.position.set(x,.025,z);scene.add(d);roadLines.push(d)}
+ // skyline + neon pylons
+ for(let i=0;i<42;i++){
+  const side=i%2?1:-1,z=-Math.random()*190+15,h=3+Math.random()*12,w=2+Math.random()*3;
+  const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,w),new THREE.MeshStandardMaterial({color:i%3?0x17264b:0x281746,emissive:i%2?0x102b5b:0x3b104b,emissiveIntensity:.65}));
+  b.position.set(side*(9+Math.random()*13),h/2,z);scene.add(b);
+  for(let j=0;j<3;j++){let win=new THREE.Mesh(new THREE.BoxGeometry(.09,.35,.6),new THREE.MeshBasicMaterial({color:j%2?0x55f6ff:0xff4fd8}));win.position.set(b.position.x-side*(w/2+.05),1+j*1.4,z);scene.add(win)}
+ }
+ car=makeCar(0x19dfff);car.position.set(0,0,3);scene.add(car);
+ // decorative rivals / traffic
+ for(let i=0;i<7;i++){let o=makeCar([0xff4f9a,0xffc857,0x8e7dff][i%3]);o.position.set([-4,-1.3,1.3,4][i%4],0,-18-i*23);scene.add(o);obstacles.push(o)}
+ clock=new THREE.Clock();animate();
+}
+function makeCar(color){
+ const g=new THREE.Group();const body=new THREE.Mesh(new THREE.BoxGeometry(1.55,.48,2.8),new THREE.MeshStandardMaterial({color,metalness:.35,roughness:.35,emissive:color,emissiveIntensity:.12}));body.position.y=.65;g.add(body);
+ const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.12,.62,1.35),new THREE.MeshStandardMaterial({color:0x172944,metalness:.5,roughness:.2}));cabin.position.set(0,1.12,-.15);g.add(cabin);
+ const glass=new THREE.Mesh(new THREE.BoxGeometry(1.03,.32,.08),new THREE.MeshBasicMaterial({color:0x70eaff}));glass.position.set(0,1.18,-.84);g.add(glass);
+ const wheelMat=new THREE.MeshStandardMaterial({color:0x080a12,roughness:1});
+ for(let x of [-.82,.82])for(let z of [-.88,.88]){let w=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.18,10),wheelMat);w.rotation.z=Math.PI/2;w.position.set(x,.38,z);g.add(w)}
+ const lightMat=new THREE.MeshBasicMaterial({color:0xff4fd8});
+ for(let x of [-.48,.48]){let l=new THREE.Mesh(new THREE.BoxGeometry(.25,.12,.04),lightMat);l.position.set(x,.72,1.42);g.add(l)}
+ return g;
+}
+function audioStart(){
+ if(muted)return;
+ try{
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  if(musicTimer)return;
+  // Original synthesized upbeat electronic loop (no copyrighted recording)
+  const notes=[110,164.81,220,164.81,130.81,196,261.63,196];
+  musicTimer=setInterval(()=>{
+   if(!audioCtx||muted)return;
+   const t=audioCtx.currentTime, f=notes[musicStep++%notes.length];
+   [f,f*2].forEach((hz,i)=>{const o=audioCtx.createOscillator(),gain=audioCtx.createGain();o.type=i?'triangle':'sawtooth';o.frequency.value=hz;gain.gain.setValueAtTime(i?.018:.035,t);gain.gain.exponentialRampToValueAtTime(.001,t+.19);o.connect(gain);gain.connect(audioCtx.destination);o.start(t);o.stop(t+.2)});
+   if(musicStep%4===0){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=55;g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+.13)}
+  },220);
+ }catch(e){}
+}
+function setSound(){muted=!muted;$('sound').textContent=muted?'🔇 الصوت: إيقاف':'🔊 الصوت: تشغيل';if(!muted)audioStart()}
+function start(){
+ $('menu').classList.add('hidden');$('end').classList.add('hidden');$('hud').classList.remove('hidden');$('controls').classList.remove('hidden');$('mobileHint').classList.remove('hidden');
+ playing=true;speed=0;dist=0;lane=0;nitro=0;car.position.x=0;obstacles.forEach((o,i)=>o.position.z=-18-i*23);audioStart();clock.getDelta();
+}
+function finish(){playing=false;$('end').classList.remove('hidden');$('result').textContent='قطعت '+Math.floor(dist)+' متراً — أحسنت القيادة!';}
+function move(d){if(!playing)return;lane=Math.max(-4,Math.min(4,lane+d*1.35))}
+function animate(){
+ requestAnimationFrame(animate);const dt=Math.min(clock?clock.getDelta():.016,.04);
+ if(playing){
+  const target=nitro>0?43:29; speed+=(target-speed)*dt*1.5;dist+=speed*dt*1.6;
+  car.position.x+=(lane-car.position.x)*Math.min(1,dt*7);car.rotation.z=(car.position.x-lane)*-.055;
+  camera.position.x+=(car.position.x*.28-camera.position.x)*dt*2;camera.position.y=5.1+Math.sin(performance.now()*.002)*.035;camera.lookAt(car.position.x*.22,1,-7);
+  roadLines.forEach(d=>{d.position.z+=speed*dt*1.9;if(d.position.z>13)d.position.z=-185});
+  obstacles.forEach((o,i)=>{o.position.z+=speed*dt*1.85;if(o.position.z>8){o.position.z=-145-Math.random()*45;o.position.x=[-4,-1.3,1.3,4][Math.floor(Math.random()*4)]}
+   if(Math.abs(o.position.z-car.position.z)<1.7&&Math.abs(o.position.x-car.position.x)<1.25){speed=Math.max(8,speed-18);o.position.z=-100;toast('انتبه! اصطدام 🚧')}
+  });
+  nitro=Math.max(0,nitro-dt);$('speed').textContent=Math.round(speed*4.2);$('distance').textContent=Math.floor(dist);
+  sendNetworkState();
+  if(dist>1500)finish();
+ }
+ renderer.render(scene,camera);
+}
+function bindHold(id,fn){const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();fn()})}
+bindHold('left',()=>move(-1));bindHold('right',()=>move(1));bindHold('nitro',()=>{if(playing)nitro=2.2});
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')move(-1);if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')move(1);if(e.code==='Space'&&playing)nitro=2.2});
+$('start').onclick=start;$('again').onclick=start;$('home').onclick=()=>{$('end').classList.add('hidden');$('menu').classList.remove('hidden');$('hud').classList.add('hidden');$('controls').classList.add('hidden');$('mobileHint').classList.add('hidden')};
+$('sound').onclick=setSound;
+$('createRoom').onclick=joinRoom;
+function resize(){if(!renderer)return;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))}
+addEventListener('resize',resize);addEventListener('beforeunload',()=>{if(roomPlayersRef&&myUid)roomPlayersRef.child(myUid).remove()});init3D();
+})();
 </script>
-</body>
-</html>
+</body></html>
